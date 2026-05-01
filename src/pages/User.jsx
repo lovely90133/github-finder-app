@@ -4,22 +4,29 @@ import { useParams, Link } from 'react-router-dom'
 import Spinner from '../components/layout/Spinner'
 import RepoList from '../components/repos/RepoList'
 import GithubContext from '../context/github/GithubContext'
+import AlertContext from '../context/alert/AlertContext'
 import { getUserAndRepos } from '../context/github/GithubActions'
 
 function User() {
   const { user, loading, repos, dispatch } = useContext(GithubContext)
+  const { setAlert } = useContext(AlertContext)
 
   const params = useParams()
 
   useEffect(() => {
     dispatch({ type: 'SET_LOADING' })
     const getUserData = async () => {
-      const userData = await getUserAndRepos(params.login)
-      dispatch({ type: 'GET_USER_AND_REPOS', payload: userData })
+      try {
+        const userData = await getUserAndRepos(params.login)
+        dispatch({ type: 'GET_USER_AND_REPOS', payload: userData })
+      } catch (err) {
+        dispatch({ type: 'SET_ERROR', payload: err.message })
+        setAlert(err.message, 'error')
+      }
     }
 
     getUserData()
-  }, [dispatch, params.login])
+  }, [dispatch, params.login, setAlert])
 
   const {
     name,

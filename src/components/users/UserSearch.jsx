@@ -18,8 +18,17 @@ function UserSearch() {
       setAlert('Please enter something', 'error')
     } else {
       dispatch({ type: 'SET_LOADING' })
-      const users = await searchUsers(text)
-      dispatch({ type: 'GET_USERS', payload: users })
+      try {
+        const users = await searchUsers(text)
+        dispatch({ type: 'GET_USERS', payload: users })
+
+        if (users.length === 0) {
+          setAlert('未找到匹配的用户，请尝试其他关键词', 'error')
+        }
+      } catch (error) {
+        dispatch({ type: 'SET_ERROR', payload: error.message })
+        setAlert(error.message, 'error')
+      }
 
       setText('')
     }

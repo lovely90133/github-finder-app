@@ -13,16 +13,28 @@ export const searchUsers = async (text) => {
     q: text,
   })
 
-  const response = await github.get(`/search/users?${params}`)
-  return response.data.items
+  try {
+    const response = await github.get(`/search/users?${params}`)
+    return response.data.items
+  } catch (error) {
+    throw new Error(
+      error.response?.data?.message || '搜索用户失败，请稍后重试'
+    )
+  }
 }
 
 // Get user and repos
 export const getUserAndRepos = async (login) => {
-  const [user, repos] = await Promise.all([
-    github.get(`/users/${login}`),
-    github.get(`/users/${login}/repos`),
-  ])
+  try {
+    const [user, repos] = await Promise.all([
+      github.get(`/users/${login}`),
+      github.get(`/users/${login}/repos`),
+    ])
 
-  return { user: user.data, repos: repos.data }
+    return { user: user.data, repos: repos.data }
+  } catch (error) {
+    throw new Error(
+      error.response?.data?.message || '获取用户信息失败，请稍后重试'
+    )
+  }
 }

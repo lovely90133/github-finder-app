@@ -9,6 +9,7 @@ export const GithubProvider = ({ children }) => {
     user: {},
     repos: [],
     loading: false,
+    error: null,
   }
 
   const [state, dispatch] = useReducer(githubReducer, initialState)
