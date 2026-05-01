@@ -6,8 +6,12 @@ import GithubContext from '../../context/github/GithubContext'
 function UserResults() {
   const { users, loading } = useContext(GithubContext)
 
-  if (loading) {
+  if (loading && users.length === 0) {
     return <Spinner />
+  }
+
+  if (users.length === 0) {
+    return null
   }
 
   return (

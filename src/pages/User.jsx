@@ -14,18 +14,28 @@ function User() {
   const params = useParams()
 
   useEffect(() => {
+    let isMounted = true
+    
     dispatch({ type: 'SET_LOADING' })
     const getUserData = async () => {
       try {
         const userData = await getUserAndRepos(params.login)
-        dispatch({ type: 'GET_USER_AND_REPOS', payload: userData })
+        if (isMounted) {
+          dispatch({ type: 'GET_USER_AND_REPOS', payload: userData })
+        }
       } catch (err) {
-        dispatch({ type: 'SET_ERROR', payload: err.message })
-        setAlert(err.message, 'error')
+        if (isMounted) {
+          dispatch({ type: 'SET_ERROR', payload: err.message })
+          setAlert(err.message, 'error')
+        }
       }
     }
 
     getUserData()
+    
+    return () => {
+      isMounted = false
+    }
   }, [dispatch, params.login, setAlert])
 
   const {
