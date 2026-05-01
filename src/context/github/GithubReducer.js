@@ -38,6 +38,11 @@ const githubReducer = (state, action) => {
         ...state,
         error: null,
       }
+    case 'CLEAR_LOADING':
+      return {
+        ...state,
+        loading: false,
+      }
     default:
       return state
   }

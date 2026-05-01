@@ -35,6 +35,7 @@ function User() {
     
     return () => {
       isMounted = false
+      dispatch({ type: 'CLEAR_LOADING' })
     }
   }, [dispatch, params.login, setAlert])
 
